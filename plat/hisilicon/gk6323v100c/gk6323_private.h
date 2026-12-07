@@ -2,6 +2,9 @@
 #ifndef GK6323_PRIVATE_H
 #define GK6323_PRIVATE_H
 
+#include <stdint.h>
+
+uintptr_t gk6323_read_handoff_ptr(void);
 void gk6323_gic_driver_init(void);
 void gk6323_gic_init(void);
 void gk6323_gic_pcpu_init(void);

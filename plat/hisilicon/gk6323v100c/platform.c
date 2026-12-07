@@ -79,11 +79,14 @@ static bool gk6323_valid_dram_ptr(uintptr_t addr, size_t size)
  */
 static void gk6323_init_next_image(u_register_t arg0)
 {
-	uintptr_t params_addr = (arg0 != 0U) ? (uintptr_t)arg0 :
-				(uintptr_t)mmio_read_64(GK6323_HANDOFF_PTR);
+	uintptr_t params_addr = gk6323_read_handoff_ptr();
 	uintptr_t pc = GK6323_IMAGE_BASE;
 	uintptr_t dtb = GK6323_DTB_BASE;
 	uint32_t spsr = SPSR_64(MODE_EL1, MODE_SP_ELX, DISABLE_ALL_EXCEPTIONS);
+
+	if (!gk6323_valid_dram_ptr(params_addr, sizeof(struct gk6323_bl31_params))) {
+		params_addr = (uintptr_t)arg0;
+	}
 
 	if (gk6323_valid_dram_ptr(params_addr, sizeof(struct gk6323_bl31_params))) {
 		const struct gk6323_bl31_params *params =

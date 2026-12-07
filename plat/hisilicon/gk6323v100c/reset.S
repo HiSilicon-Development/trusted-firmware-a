@@ -10,6 +10,7 @@
 	.globl	plat_crash_console_putc
 	.globl	platform_mem_init
 	.globl	plat_crash_console_flush
+	.globl	gk6323_read_handoff_ptr
 
 /*
  * Quiesce inherited timer control state and configure EL2 for AArch64
@@ -72,3 +73,10 @@ func plat_crash_console_flush
 	mov_imm	x0, GK6323_UART0
 	b	console_pl011_core_flush
 endfunc plat_crash_console_flush
+
+/* Read the bl31_params pointer at physical address 0 without C NULL UB. */
+func gk6323_read_handoff_ptr
+	mov	x0, #GK6323_HANDOFF_PTR
+	ldr	x0, [x0]
+	ret
+endfunc gk6323_read_handoff_ptr
