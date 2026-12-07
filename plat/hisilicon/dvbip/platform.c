@@ -75,9 +75,9 @@ void bl31_early_platform_setup2(u_register_t arg0, u_register_t arg1,
 	linux_ep.spsr = SPSR_64(MODE_EL2, MODE_SP_ELX, DISABLE_ALL_EXCEPTIONS);
 	linux_ep.args.arg0 = DVBIP_DTB_BASE;
 #if DVBIP_CVPM
-	NOTICE("DVB-IP Hi3798CV200 TF-A BL31 (PSCI + CVPM)\n");
+	NOTICE("DVB-IP Hi3798CV200 TF-A BL31 (PSCI + CVPM + ADVCA)\n");
 #else
-	NOTICE("DVB-IP Hi3798CV200 TF-A BL31 (PSCI)\n");
+	NOTICE("DVB-IP Hi3798CV200 TF-A BL31 (PSCI + ADVCA)\n");
 #endif
 }
 

@@ -26,6 +26,7 @@ BL31_SOURCES += drivers/arm/pl011/aarch64/pl011_console.S \
                 plat/common/plat_psci_common.c \
                 $(DVBIP)/reset.S \
                 $(DVBIP)/platform.c \
+                $(DVBIP)/advca.c \
                 $(DVBIP)/sip.c
 
 DVBIP_PRE_SMP_APLL_1200 ?= 0
