@@ -1,0 +1,47 @@
+/* SPDX-License-Identifier: BSD-3-Clause */
+#ifndef PLATFORM_DEF_H
+#define PLATFORM_DEF_H
+
+#include <arch.h>
+#include <lib/utils_def.h>
+#include <plat/common/common_def.h>
+
+#define PLATFORM_LINKER_FORMAT "elf64-littleaarch64"
+#define PLATFORM_LINKER_ARCH aarch64
+#define PLATFORM_STACK_SIZE U(0x800)
+#define PLATFORM_CORE_COUNT U(4)
+#define PLATFORM_CLUSTER_COUNT U(1)
+#define PLATFORM_MAX_CPUS_PER_CLUSTER PLATFORM_CORE_COUNT
+#define CACHE_WRITEBACK_SHIFT U(6)
+#define CACHE_WRITEBACK_GRANULE (1 << CACHE_WRITEBACK_SHIFT)
+#define PLAT_MAX_PWR_LVL MPIDR_AFFLVL1
+#define PLAT_MAX_RET_STATE U(1)
+#define PLAT_MAX_OFF_STATE U(2)
+#define PLAT_PHY_ADDR_SPACE_SIZE (ULL(1) << 32)
+#define PLAT_VIRT_ADDR_SPACE_SIZE PLAT_PHY_ADDR_SPACE_SIZE
+#define MAX_XLAT_TABLES U(6)
+#define MAX_MMAP_REGIONS U(8)
+
+/* Production Image / DTB / BL31 addresses shared across DVB-IP100x boards.
+ * DTB reserves the full 256 KiB BL31 window (smp-firmware@11000000). */
+#define DVBIP_IMAGE_BASE UL(0x02000000)
+#define DVBIP_DTB_BASE UL(0x10000000)
+#define BL31_BASE UL(0x11000000)
+#define BL31_LIMIT UL(0x11040000)
+#define DVBIP_DDR_LIMIT UL(0x80000000)
+#define DVBIP_MMIO_BASE UL(0xf0000000)
+#define DVBIP_MMIO_SIZE UL(0x10000000)
+
+#define DVBIP_UART0 UL(0xf8b00000)
+#define DVBIP_GICD UL(0xf1001000)
+#define DVBIP_GICC UL(0xf1002000)
+#define DVBIP_CRG UL(0xf8a22000)
+#define DVBIP_CPU_LP (DVBIP_CRG + U(0x48))
+#define DVBIP_CPU_RST (DVBIP_CRG + U(0x50))
+#define DVBIP_WDT_GATE (DVBIP_CRG + U(0x178))
+#define DVBIP_WDT0 UL(0xf8a2c000)
+#define DVBIP_AARCH_MODE UL(0xf8a80030)
+#define DVBIP_RVBAR UL(0xf8a80034)
+#define DVBIP_COUNTER_HZ U(24000000)
+
+#endif
